@@ -65,7 +65,6 @@ numberButton.forEach(button=>{
     if (!operatorClicked){
       num1 += e.target.textContent;
       if (num1==="."){
-        console.log("rere");
         num1="0.";
       }
       if (num1==="Error:Can't divide by zero"){
@@ -88,7 +87,6 @@ const operatorButton = document.querySelectorAll(".operator");
 operatorButton.forEach(button=>{
   button.addEventListener("click",(e)=>{
     if (num1===""){
-      console.log("lol");
       num1="0";
       display.textContent=num1;
     }
@@ -112,15 +110,11 @@ operatorButton.forEach(button=>{
 operatorButton.forEach(button=>{
   button.addEventListener("click",(e)=>{
     if (num1===""){
-      console.log("lol");
       num1="0";
       display.textContent=num1;
     }
-    console.log(num1);
-    console.log(Number.isFinite(Number(num1)));
     if (Number.isFinite(Number(num1))){
       if ((operatorClicked)&&(num2!=="")){
-        console.log(operator);
         decimalButton.disabled=false;
         num1= operate(Number(num1),Number(num2),operator);
         if (num1==="Error:Can't divide by zero"){
@@ -165,12 +159,11 @@ result.addEventListener("click",(e)=>{
   
   if (num2!==""){
     display.textContent = operate(Number(num1),Number(num2),operator);
-    console.log(num1);
     num1="";
     operatorClicked = 0;
     num2 = "";
-    if (String(num1).includes(".")){
-      decimalButton.disabled=true;
+    if (String(display.textContent).includes(".")){
+      decimalButton.disabled=false;
     }
   }
 })
@@ -187,14 +180,11 @@ clear.addEventListener("click",(e)=>{
 
 const deleteButton = document.querySelector(".delete");
 deleteButton.addEventListener("click",(e)=>{
-  console.log(lastButtonClicked);
-  console.log(display.textContent);
   if (display.textContent!=="0"){
     display.textContent = (display.textContent).slice(0,-1);
   }
   if (!operatorClicked){
     if ((String(num1).split("")).length===1){
-      console.log("hihi");
       display.textContent="0";
       num1="";
       decimalButton.disabled=false;
@@ -204,11 +194,9 @@ deleteButton.addEventListener("click",(e)=>{
       decimalButton.disabled = false;
     }
     num1 = String(num1).slice(0,-1);
-    console.log(1);
   }else if ((operatorClicked)&&(num2==="")){
     operator = "";
     operatorClicked=0;
-    console.log(2);
     if ((String(num1).split("")).includes(".")){
       decimalButton.disabled = true;
     }
@@ -218,21 +206,17 @@ deleteButton.addEventListener("click",(e)=>{
       decimalButton.disabled = false;
     };
     num2 = num2.slice(0,-1);
-    console.log(3);
   }
 })
 let decimalIn = false;
 window.addEventListener("keydown",(e)=>{
   
   if (e.key==="Backspace"){
-    console.log(lastButtonClicked);
-    console.log(display.textContent);
     if (display.textContent!=="0"){
       display.textContent = (display.textContent).slice(0,-1);
     }
     if (!operatorClicked){
       if ((String(num1).split("")).length===1){
-        console.log("hihi");
         display.textContent="0";
         num1="";
         decimalButton.disabled=false;
@@ -244,11 +228,9 @@ window.addEventListener("keydown",(e)=>{
         decimalIn  = false;
       }
       num1 = String(num1).slice(0,-1);
-      console.log(1);
     }else if ((operatorClicked)&&(num2==="")){
       operator = "";
       operatorClicked=0;
-      console.log(2);
       if ((String(num1).split("")).includes(".")){
         decimalButton.disabled = true;
         decimalIn = true;
@@ -260,20 +242,17 @@ window.addEventListener("keydown",(e)=>{
         decimalIn = false;
       };
       num2 = num2.slice(0,-1);
-      console.log(3);
     }
   }else if ((e.key ==="Enter")||(e.key==="=")){
-    console.log("I pressed enter");
     e.preventDefault();
     if (num2!==""){
       display.textContent = operate(Number(num1),Number(num2),operator);
-      console.log(num1);
       num1="";
       operatorClicked = 0;
       num2 = "";
-      if (String(num1).includes(".")){
-        decimalButton.disabled=true;
-        decimalIn = true;
+      if (String(display.textContent).includes(".")){
+        decimalButton.disabled=false;
+        decimalIn = false;
       }
     }
   }else if (e.key==="1"||e.key==="2"||e.key==="3"||e.key==="4"||e.key==="5"||e.key==="6"||e.key==="7"||e.key==="8"||e.key==="9"||e.key==="0"||e.key==="."){
@@ -326,9 +305,7 @@ window.addEventListener("keydown",(e)=>{
       lastButtonClicked = e.key;
     }
   }else if (e.key==="+"||e.key==="-"||e.key==="*"||e.key==="/"){
-    console.log(num1+"1");
     if (num1===""){
-      console.log("lol");
       num1="0";
       display.textContent=num1;
     }
@@ -349,7 +326,6 @@ window.addEventListener("keydown",(e)=>{
     }
     if (Number.isFinite(Number(num1))){
       if ((operatorClicked)&&(num2!=="")){
-        console.log(operator);
         decimalButton.disabled=false;
         decimalIn = false;
         num1= operate(Number(num1),Number(num2),operator);

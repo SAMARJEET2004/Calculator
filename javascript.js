@@ -36,6 +36,25 @@ function divide(a,b){
   }
   return quotient;
 }
+function modulus(a,b){
+  let mod =(a%b);
+  if (String(mod).includes(".")){
+    if (((String(mod).split("."))[1]).length>2){
+      return Number(mod.toFixed(2))
+    }
+  }
+  return mod;
+}
+
+function power(a,b){
+  let index = Math.pow(a,b);
+  if (String(index).includes(".")){
+    if (((String(index).split("."))[1]).length>2){
+      return Number(index.toFixed(2))
+    }
+  }
+  return index;
+}
 let num1="";
 let num2="";
 let operator="";
@@ -52,12 +71,25 @@ function operate(num1,num2,operator){
       
     }
     return divide(num1,num2);
+  }else if (operator==="^"){
+    return power(num1,num2);
+  }else if(operator==="%"){
+    return modulus(num1,num2);
   }
 }
 const display = document.querySelector(".display");
 display.textContent="0";
 let operatorClicked = 0;
 let lastButtonClicked ="";
+
+const clickSound = new Audio("button-click.mp3");
+const calculator  =document.querySelector(".calculator");
+calculator.addEventListener("click",(e)=>{
+  if (e.target.tagName ==="BUTTON"){
+    clickSound.currentTime=0;
+    clickSound.play();
+  }
+})
 
 const numberButton = document.querySelectorAll(".number");
 numberButton.forEach(button=>{
@@ -75,10 +107,13 @@ numberButton.forEach(button=>{
            return;
       }
       display.textContent = num1;
+      
       lastButtonClicked = button.textContent;
     }
   })
 })
+
+
 const decimalButton = document.querySelector(".decimal");
 decimalButton.addEventListener("click",(e)=>{
   decimalButton.disabled = true;
@@ -159,6 +194,7 @@ result.addEventListener("click",(e)=>{
   
   if (num2!==""){
     display.textContent = operate(Number(num1),Number(num2),operator);
+    
     num1="";
     operatorClicked = 0;
     num2 = "";
@@ -176,15 +212,14 @@ clear.addEventListener("click",(e)=>{
   operator="";
   operatorClicked=0;
   decimalButton.disabled=false;
+  decimalIn=false;
 })
 
 const deleteButton = document.querySelector(".delete");
 deleteButton.addEventListener("click",(e)=>{
-  if (display.textContent!=="0"){
-    display.textContent = (display.textContent).slice(0,-1);
-  }
+  
   if (!operatorClicked){
-    if ((String(num1).split("")).length===1){
+    if ((String(display.textContent).split("")).length===1){
       display.textContent="0";
       num1="";
       decimalButton.disabled=false;
@@ -194,7 +229,11 @@ deleteButton.addEventListener("click",(e)=>{
       decimalButton.disabled = false;
     }
     num1 = String(num1).slice(0,-1);
-  }else if ((operatorClicked)&&(num2==="")){
+  }
+  if (display.textContent!=="0"){
+    display.textContent = (display.textContent).slice(0,-1);
+  }
+   if ((operatorClicked)&&(num2==="")){
     operator = "";
     operatorClicked=0;
     if ((String(num1).split("")).includes(".")){
@@ -212,11 +251,9 @@ let decimalIn = false;
 window.addEventListener("keydown",(e)=>{
   
   if (e.key==="Backspace"){
-    if (display.textContent!=="0"){
-      display.textContent = (display.textContent).slice(0,-1);
-    }
+    
     if (!operatorClicked){
-      if ((String(num1).split("")).length===1){
+      if ((display.textContent.split("")).length===1){
         display.textContent="0";
         num1="";
         decimalButton.disabled=false;
@@ -228,15 +265,21 @@ window.addEventListener("keydown",(e)=>{
         decimalIn  = false;
       }
       num1 = String(num1).slice(0,-1);
-    }else if ((operatorClicked)&&(num2==="")){
+    }
+    if (display.textContent!=="0"){
+      display.textContent = (display.textContent).slice(0,-1);
+    } 
+    if ((operatorClicked)&&(num2==="")){
+      
       operator = "";
       operatorClicked=0;
+      
       if ((String(num1).split("")).includes(".")){
         decimalButton.disabled = true;
         decimalIn = true;
       }
     }else if ((operatorClicked)&&(num2!=="")){
-      
+   
       if ((num2.split("")).at(-1)==="."){
         decimalButton.disabled = false;
         decimalIn = false;
@@ -304,7 +347,7 @@ window.addEventListener("keydown",(e)=>{
       display.textContent = num1+operator+num2;
       lastButtonClicked = e.key;
     }
-  }else if (e.key==="+"||e.key==="-"||e.key==="*"||e.key==="/"){
+  }else if (e.key==="+"||e.key==="-"||e.key==="*"||e.key==="/"||e.key==="^"||e.key==="%"){
     if (num1===""){
       num1="0";
       display.textContent=num1;

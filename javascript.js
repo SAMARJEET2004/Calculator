@@ -74,6 +74,9 @@ function operate(num1,num2,operator){
   }else if (operator==="^"){
     return power(num1,num2);
   }else if(operator==="%"){
+    if(num2===0){
+      return display.textContent = "Error:Can't divide by zero";
+    }
     return modulus(num1,num2);
   }
 }
